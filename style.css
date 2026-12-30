@@ -1,0 +1,238 @@
+/* Luminous Meridian — Silver & Gold Ambient Centerpiece */
+
+:root {
+  /* Obsidian ground & metallic palette (OKLCH) */
+  --color-bg: oklch(0.11 0.008 265);
+  --color-bg-deep: oklch(0.08 0.007 265);
+  --color-surface: oklch(0.145 0.009 265);
+
+  /* Silver spectrum */
+  --color-silver-bright: oklch(0.96 0.006 250);
+  --color-silver: oklch(0.85 0.012 250);
+  --color-silver-muted: oklch(0.75 0.012 252);
+  --color-silver-faint: oklch(0.5 0.012 255);
+
+  /* Gold spectrum */
+  --color-gold-bright: oklch(0.9 0.095 85);
+  --color-gold: oklch(0.8 0.115 82);
+  --color-gold-deep: oklch(0.64 0.105 78);
+
+  /* Semantic roles */
+  --color-text: var(--color-silver-bright);
+  --color-text-muted: var(--color-silver-muted);
+  --color-primary: var(--color-gold);
+  --color-border: oklch(0.85 0.012 250 / 0.16);
+
+  /* Typography */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Fluid type scale */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.18vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-2xl: clamp(2rem, 1.15rem + 2.65vw, 3.8rem);
+
+  /* 4px spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radius & timing */
+  --radius-sm: 0.375rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(var(--space-6), 5vw, var(--space-12));
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse 78% 66% at 50% 48%,
+      oklch(0.155 0.013 260 / 0.88) 0%,
+      oklch(0.105 0.008 265 / 0.96) 58%,
+      var(--color-bg-deep) 100%
+    );
+}
+
+/* Full-bleed synchronized animation layers */
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.stage-canvas--shader {
+  z-index: 1;
+}
+
+.stage-canvas--particles {
+  z-index: 2;
+}
+
+/* Soft radial veil preserves serene legibility at the focal center */
+.stage-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 42% 32% at 50% 50%,
+      oklch(0.08 0.008 265 / 0.66) 0%,
+      oklch(0.09 0.008 265 / 0.28) 56%,
+      transparent 100%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      transparent 56%,
+      oklch(0.045 0.005 265 / 0.54) 100%
+    );
+}
+
+/* Centerpiece statement */
+.centerpiece {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: min(56rem, 90vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(var(--space-6), 2.8vh, var(--space-8));
+  padding-inline: var(--space-2);
+  user-select: text;
+}
+
+.statement {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-2xl);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--color-silver-bright);
+  text-shadow:
+    0 2px 26px oklch(0.04 0.006 265 / 0.9),
+    0 0 48px oklch(0.85 0.014 250 / 0.14);
+}
+
+.statement-line {
+  display: block;
+}
+
+.statement-gold {
+  font-style: italic;
+  color: var(--color-gold-bright);
+  text-shadow:
+    0 2px 26px oklch(0.04 0.006 265 / 0.9),
+    0 0 36px oklch(0.8 0.115 82 / 0.36);
+}
+
+/* Delicate metallic meridian rule */
+.meridian-rule {
+  width: clamp(5rem, 12vw, 8.5rem);
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    oklch(0.85 0.012 250 / 0.45) 22%,
+    oklch(0.86 0.105 83 / 0.92) 50%,
+    oklch(0.85 0.012 250 / 0.45) 78%,
+    transparent 100%
+  );
+}
+
+.signature {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-silver-muted);
+  padding-inline-start: 0.28em;
+  text-shadow: 0 1px 18px oklch(0.04 0.006 265 / 0.92);
+}
+
+/* Subtle entrance enhancement from an already-visible state */
+@media (prefers-reduced-motion: no-preference) {
+  .centerpiece {
+    animation: settle-in 1.3s var(--ease-out) both;
+  }
+
+  .meridian-rule {
+    animation: rule-breathe 7.5s ease-in-out infinite;
+  }
+}
+
+@keyframes settle-in {
+  from {
+    opacity: 0.84;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rule-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scaleX(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.06);
+  }
+}
+
+@media (max-width: 520px) {
+  .statement {
+    font-size: clamp(1.85rem, 6.2vw, 2.35rem);
+    line-height: 1.22;
+  }
+
+  .signature {
+    letter-spacing: 0.22em;
+    padding-inline-start: 0.22em;
+  }
+}
+
+@media (max-height: 460px) {
+  html,
+  body {
+    overflow: auto;
+  }
+
+  .stage {
+    height: auto;
+    min-height: 100dvh;
+    padding-block: var(--space-8);
+  }
+}
